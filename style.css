@@ -239,6 +239,7 @@ details p { margin: 6px auto 12px; }
 footer { padding: 80px var(--side) 130px; font-size: .95rem; }
 footer p { margin-inline: auto; text-align: center; }
 footer a { color: inherit; font-weight: 700; }
+.me { display: flex; justify-content: center; gap: 26px; margin-top: 10px; } .me a { padding: 8px 4px; }
 
 .float { position: fixed; z-index: 15; left: 50%; bottom: 18px; translate: -50%; display: flex; gap: 8px; font-size: 15px; white-space: nowrap; }
 .float > * { display: flex; align-items: center; gap: 5px; padding: 6px; border-radius: 99px; background: #d9dcd0c4; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px #ffffff66 inset; }

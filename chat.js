@@ -2,7 +2,8 @@
 /* À remplir : tant qu'un lien est vide, les visiteurs ne voient pas son bouton. */
 const LINKS = {
   don: 'https://www.leetchi.com/fr/c/chatemps-2547128967',
-  github: '',  // par exemple https://github.com/Roi55/CHATEMPS
+  github: 'https://github.com/Roi55',
+  linkedin: '',  // par exemple https://www.linkedin.com/in/tonnom
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
