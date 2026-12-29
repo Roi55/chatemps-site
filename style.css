@@ -153,6 +153,9 @@ section { margin-top: var(--gap); }
 .win { position: absolute; left: 50%; top: 90px; width: 540px; height: 380px; margin-left: -270px; display: flex; flex-direction: column; border-radius: 16px; background: #17181a; box-shadow: 0 0 0 .75px #ffffff2e inset, 0 18px 50px #0006; transition: opacity .2s, scale .28s, translate .28s; transform-origin: 50% 100%; overflow: hidden; }
 .win.away { opacity: 0; scale: .2; translate: 0 60%; pointer-events: none; }
 .win.full { left: 8px !important; top: 56px !important; width: calc(100% - 16px) !important; height: calc(100% - 140px) !important; margin: 0 !important; transform: none !important; }
+.size { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; cursor: nwse-resize; touch-action: none; }
+.size::after { content: ""; position: absolute; right: 7px; bottom: 7px; width: 10px; height: 10px; border: solid #8a8a8a; border-width: 0 2.5px 2.5px 0; border-radius: 0 0 5px 0; }
+.win.full .size { display: none; }
 .win header { flex: none; display: flex; align-items: center; height: 42px; padding: 0 14px; gap: 14px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .win header:active { cursor: grabbing; }
 .lights { display: flex; gap: 2px; margin-left: -6px; }
@@ -252,7 +255,7 @@ footer a { color: inherit; font-weight: 700; }
 
 /* La note de bienvenue reste petite, pour laisser voir le bureau. */
 @media (min-width: 761px) {
-  .notes { width: 410px; height: 312px; margin-left: -205px; }
+  .notes { width: 350px; height: 212px; margin-left: -175px; }
   .notes header { height: 36px; }
   .notes textarea { padding: 2px 20px 14px; font-size: 14px; line-height: 1.55; }
   .notes textarea::first-line { font-size: 19px; }
@@ -263,7 +266,7 @@ footer a { color: inherit; font-weight: 700; }
   .screen { --mid: 0px; aspect-ratio: auto; height: 600px; }
   .bar { display: none; }
   .win, .book, .wallpaper { left: 10px; width: calc(100% - 20px); margin-left: 0; top: 96px; }
-  .notes { height: 400px; } .book { height: 420px; } .wallpaper { top: 220px; }
+  .notes { height: 300px; } .book { height: 420px; } .wallpaper { top: 220px; }
   .figures { grid-template-columns: 1fr 1fr; }
   .float .brand { display: none; }
   .get .download { flex: 1 1 100%; text-align: center; }

@@ -347,6 +347,15 @@ for (const w of Object.values(wins)) {
   for (const [color, label, act] of [['#ff5f57', 'Fermer', () => away(w, true)], ['#febc2e', 'Réduire dans le Dock', () => away(w)], ['#28c840', 'Agrandir', () => w.classList.toggle('full')]]) {
     const b = el('button', { onclick: act }); b.style.setProperty('--c', color); b.setAttribute('aria-label', `${label} ${w.dataset.title}`); w.querySelector('.lights').append(b);
   }
+  // Le coin en bas à droite change la taille.
+  const size = el('div', { className: 'size' }); let pull = null; w.append(size);
+  size.addEventListener('pointerdown', e => { pull = [e.clientX - w.offsetWidth, e.clientY - w.offsetHeight]; size.setPointerCapture(e.pointerId); e.preventDefault(); });
+  size.addEventListener('pointermove', e => {
+    if (!pull) return;
+    const s = screen_.getBoundingClientRect(), r = w.getBoundingClientRect();
+    w.style.width = `${clamp(e.clientX - pull[0], 240, Math.max(240, s.right - 8 - r.left))}px`; w.style.height = `${clamp(e.clientY - pull[1], 150, Math.max(150, s.bottom - 8 - r.top))}px`;
+  });
+  for (const n of ['pointerup', 'pointercancel']) size.addEventListener(n, () => pull = null);
   w.addEventListener('pointerdown', () => front(w)); w.addEventListener('focusin', () => front(w));
   const bar = w.querySelector('header'); let hold = null;
   bar.addEventListener('pointerdown', e => { if (e.target.closest('button') || w.classList.contains('full')) return; hold = [e.clientX, e.clientY]; bar.setPointerCapture(e.pointerId); });
