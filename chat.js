@@ -3,7 +3,7 @@
 const LINKS = {
   don: 'https://www.leetchi.com/fr/c/chatemps-2547128967',
   github: 'https://github.com/Roi55',
-  linkedin: '',  // par exemple https://www.linkedin.com/in/tonnom
+  linkedin: 'https://www.linkedin.com/in/le-roi-agonde-pali-5a2b98178/'
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
