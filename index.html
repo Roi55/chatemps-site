@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHATEMPS, le minuteur de focus avec un chat noir, pour Mac et Windows</title>
+<meta name="description" content="Un minuteur pour te concentrer, posé en haut de l’écran, avec un petit chat noir. Gratuit, sans compte et sans Internet, pour Mac et PC Windows.">
+<meta name="theme-color" content="#a9b478">
+<meta property="og:title" content="CHATEMPS">
+<meta property="og:description" content="Un minuteur pour te concentrer, avec un petit chat noir en haut de l’écran.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="images/icone.png">
+<link rel="apple-touch-icon" href="images/icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="island" id="island" role="region" aria-label="CHATEMPS, à essayer">
+  <div class="skin" id="skin"></div>
+  <canvas class="island-cat" width="14" height="9" aria-hidden="true"></canvas>
+  <button class="fold" id="fold" aria-expanded="false" aria-controls="card">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="foldIcon"/></svg>
+    <span data-mode>Focus</span><span class="time" data-time>25:00</span>
+  </button>
+  <div class="card" id="card" inert>
+    <div class="page" data-page="main">
+      <div class="top">
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Durée en minutes" aria-valuemin="1" aria-valuemax="180" aria-valuenow="25">
+          <svg viewBox="0 0 96 96" aria-hidden="true"><g id="ticks"></g><circle class="rail" cx="48" cy="48" r="35"/><circle class="arc" id="arc" cx="48" cy="48" r="35" pathLength="1000" transform="rotate(-90 48 48)"/><circle class="knob" id="knob" cx="48" cy="13" r="5"/></svg>
+        </div>
+        <button class="play" id="play" aria-label="Démarrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon"/></svg></button>
+        <div class="read">
+          <span class="big" data-time>25:00</span><span class="small" id="state">Focus 1 sur 4</span>
+          <button class="chip" id="task"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M11 7h10M11 17h10M3 7l2 2 3.5-4M3.5 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span id="taskName">Choisir une tâche</span></button>
+        </div>
+        <button class="round" id="reset" aria-label="Remettre à zéro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M5 13a7.2 7.2 0 1 0 3-5.9M9.5 3.2L7.6 7.4l4.2 1.6"/></svg></button>
+      </div>
+      <div class="modes" role="group" aria-label="Mode" id="modes"><button data-set="focus">Focus</button><button data-set="pause">Pause</button></div>
+      <div class="sound">
+        <button class="note-key" id="mute" aria-label="Son d’ambiance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5v10.2a3.4 3.4 0 1 0 2 3.1V8.6l5.5 1.4V6.4z"/></svg></button>
+        <button class="name" id="soundPage"><span id="soundName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M9 5l7 7-7 7"/></svg></button>
+        <svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="line" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+        <div class="volume" id="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i><b></b></i></div>
+      </div>
+    </div>
+    <div class="page" data-page="tasks" hidden>
+      <div class="head"><button class="round back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M15 5l-7 7 7 7"/></svg></button><b>Tâches</b></div>
+      <ul class="list" id="tasks"></ul>
+      <form class="add" id="addTask"><input aria-label="Nouvelle tâche" placeholder="Nouvelle tâche" maxlength="40" autocomplete="off"><button aria-label="Ajouter la tâche">+</button></form>
+    </div>
+    <div class="page" data-page="sounds" hidden>
+      <div class="head"><button class="round back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M15 5l-7 7 7 7"/></svg></button><b>Sons</b><div class="modes" role="group" aria-label="Son choisi pour" id="soundModes"><button data-for="focus">Focus</button><button data-for="pause">Pause</button></div></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="list grid" id="sounds"></div>
+    </div>
+  </div>
+</div>
+
+<main id="contenu">
+  <header class="hero">
+    <div class="title" id="title">
+      <button class="cat" id="cat" aria-label="Caresser le chat"><canvas width="14" height="9"></canvas><span class="zed" aria-hidden="true">z</span><span class="heart" aria-hidden="true">♥</span></button>
+      <h1 aria-label="CHATEMPS"><canvas class="word" aria-hidden="true"></canvas></h1>
+    </div>
+    <p class="lead">Reste concentré et <span style="white-space:nowrap">chat-sse</span> ton temps.</p>
+    <div class="get">
+      <a class="download" data-os="mac" href="telechargements/CHATEMPS-Mac.zip" download>Télécharger pour Mac</a>
+      <a class="download" data-os="windows" href="telechargements/CHATEMPS-Windows.zip" download>Télécharger pour Windows</a>
+    </div>
+    <p class="note" id="note" hidden>Ouvre cette page sur ton ordinateur pour l’installer.</p>
+  </header>
+
+  <section class="mac" id="essai" aria-label="Un Mac à essayer, avec CHATEMPS">
+    <div class="laptop"><div class="lid"><div class="screen" id="screen">
+      <div class="bar" id="bar">
+        <canvas id="barCat" width="14" height="9" aria-hidden="true"></canvas><b id="appName">Notes</b>
+        <div class="menus" id="menus"></div>
+        <div class="status" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="line" d="M3 9.5a13 13 0 0 1 18 0M6.3 13a8.3 8.3 0 0 1 11.4 0M9.6 16.4a3.6 3.6 0 0 1 4.8 0"/></svg><svg viewBox="0 0 28 24"><rect class="line" x="2" y="7" width="21" height="11" rx="3.5"/><rect x="4.5" y="9.5" width="13" height="6" rx="1.5"/><path d="M25 11v3"  class="line"/></svg><span id="wall"></span></div>
+      </div>
+      <div class="notch" aria-hidden="true"></div>
+      <p class="hint" id="hint" aria-hidden="true" hidden></p>
+      <div class="desk" id="desk">
+        <article class="win notes" data-win="notes" data-title="Notes">
+          <header><span class="lights"></span></header>
+          <textarea id="paper" aria-label="Note, tu peux écrire dedans" spellcheck="false">Bienvenue !
+
+Ce Mac marche pour de vrai. L’île est en haut, à côté de l’encoche.
+
+1. Touche l’île et lance un focus.
+2. Tourne l’anneau pour changer la durée.
+3. Attrape l’île et fais-la glisser.
+4. Mets la pluie, ou le ronron du chat.
+
+Écris ce que tu veux ici.</textarea>
+        </article>
+        <article class="win book" data-win="book" data-title="CHATEMPS" hidden>
+          <header><span class="lights"></span><b>Tâches et rapport</b></header>
+          <div class="modes" role="group" aria-label="Page" id="bookModes"><button data-book="tasks">Tâches</button><button data-book="report">Rapport</button></div>
+          <div class="sheet" id="sheet"></div>
+        </article>
+        <article class="win wallpaper" data-win="wallpaper" data-title="Fond d’écran" hidden>
+          <header><span class="lights"></span><b>Fond d’écran</b></header>
+          <p>Choisis un fond : l’île prend sa couleur.</p>
+          <div class="papers" id="papers" role="group" aria-label="Fond d’écran"></div>
+        </article>
+      </div>
+      <nav class="dock" id="dock" aria-label="Dock"></nav>
+    </div></div><div class="base" aria-hidden="true"></div></div>
+  </section>
+
+  <section class="inside" id="dedans" aria-label="Infos">
+    <table>
+      <tr><th scope="row">Minuteur</th><td>Focus et pause, de 1 à 180 minutes</td></tr>
+      <tr><th scope="row">Sons</th><td>40 : piano, pluie, ronron, tic-tac</td></tr>
+      <tr><th scope="row">Île</th><td>Se déplace et prend la couleur du fond</td></tr>
+      <tr><th scope="row">Suivi</th><td>Tâches et rapport de ton temps</td></tr>
+      <tr><th scope="row">Vie privée</th><td>Sans compte, sans Internet</td></tr>
+      <tr><th scope="row">Ordinateur</th><td>Mac à puce Apple (macOS 14 ou plus), PC Windows 10 et 11</td></tr>
+      <tr><th scope="row">Prix</th><td>Gratuit</td></tr>
+    </table>
+  </section>
+
+  <section class="last" id="telecharger">
+    <div class="sleeper" aria-hidden="true"><canvas width="14" height="9" id="endCat"></canvas><canvas class="word"></canvas></div>
+    <div class="get">
+      <a class="download" data-os="mac" href="telechargements/CHATEMPS-Mac.zip" download>Télécharger pour Mac</a>
+      <a class="download" data-os="windows" href="telechargements/CHATEMPS-Windows.zip" download>Télécharger pour Windows</a>
+      <a class="download" data-link="don" rel="noopener" hidden>Faire un don</a>
+    </div>
+    <div class="first">
+      <details><summary>Première ouverture sur Mac</summary><p>L’app n’est pas signée chez Apple, donc le Mac la bloque une fois. Va dans <b>Réglages Système</b>, <b>Confidentialité et sécurité</b>, puis <b>Ouvrir quand même</b>.</p></details>
+      <details><summary>Première ouverture sur Windows</summary><p>Windows affiche un avertissement. Choisis <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Cette version est toute neuve, encore peu essayée sur de vrais PC.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><p>Développée par Roi55 avec l’aide de Claude. Licence MIT. Aucun cookie. <a data-link="github" rel="noopener" hidden>GitHub</a></p></footer>
+
+<nav class="float" aria-label="Page">
+  <a class="brand" href="#contenu"><canvas width="14" height="9" id="navCat" aria-hidden="true"></canvas>CHATEMPS</a>
+  <span><a href="#essai">Essayer</a><a href="#dedans">Infos</a><a class="strong" href="#telecharger">Télécharger</a></span>
+</nav>
+<script src="chat.js"></script>
+<script src="mac.js"></script>
+</body>
+</html>
